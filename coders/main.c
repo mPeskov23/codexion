@@ -1,0 +1,52 @@
+#include "codexion.h"
+
+int init_config(int argc, char **argv, t_config *config)
+{
+    int     num[7];
+    int     i;
+
+    i = 1;
+    while (i < argc)
+    {
+        if (atoi(argv[i] > 0)
+            num[i - 1] = atoi(argv[i]);
+        else
+            return (0);
+        i++;
+    }
+    config -> n_coders = num[0];
+    config -> burnout_time = num[1];
+    config -> compile_time = num[2];
+    config -> debug_time = num[3];
+    config -> refactor_time = num[4];
+    config -> compiles_required = num[5];
+    config -> dongle_cooldown = num[6];
+    if (!strcmp(argv[8], "fifo") || !strcmp(argv[8], "edf")
+        config -> scheduler = argv[8];
+    else
+        return (0);
+    return (1);
+}
+
+
+
+int main(int argc, char **argv)
+{
+    t_config    config;
+
+    if (argc != 9)
+    {
+        fprintf(2, "Incorrect number of arguments\n");
+        return (1);
+    }
+    else
+    {
+        if(!init_config(argc, argv, &config))
+        {
+            fprintf(2, "Incorrect type of arguments\n");
+            return (1);
+        }
+        run_config(config);
+    }
+    return (0);
+}
