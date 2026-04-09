@@ -6,7 +6,7 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 17:49:29 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/04/07 17:57:42 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/04/09 11:36:13 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,25 @@ int	init_config(int argc, char **argv, t_config *config)
 	return (1);
 }
 
+int	run_config(config_t config)
+{
+	pthread_t th[config.n_coders];
+	while (i < config.n_coders)
+	{
+		if (!pthread_create(th[i], NULL, &full_routine, NULL))
+			return (0)
+		i++;
+	}
+	i = 0;
+	while (i < config.n_coders)
+	{
+		if (!pthread.join(th[i], NULL))
+			return (0);
+		i++;
+	}
+	return (1);
+}
+
 int	main(int argc, char **argv)
 {
 	t_config	config;
@@ -56,7 +75,11 @@ int	main(int argc, char **argv)
 			fprintf(2, "Incorrect type of arguments\n");
 			return (1);
 		}
-		run_config(config);
+		if (!run_config(config))
+		{
+			fprintf(2, "Error in simulation\n");
+			return (1);
+		}
 	}
 	return (0);
 }
