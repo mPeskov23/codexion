@@ -6,7 +6,7 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 17:49:29 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/04/09 11:36:13 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/04/09 11:47:48 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ int	run_config(config_t config)
 	pthread_t th[config.n_coders];
 	while (i < config.n_coders)
 	{
-		if (!pthread_create(th[i], NULL, &full_routine, NULL))
+		if (!pthread_create(th[i], NULL, &full_routine, config))
 			return (0)
 		i++;
 	}
