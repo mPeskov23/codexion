@@ -6,7 +6,7 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 17:49:29 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/04/09 11:47:48 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/04/13 11:41:58 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,9 +18,9 @@ int	init_config(int argc, char **argv, t_config *config)
 	int		i;
 
 	i = 1;
-	while (i < argc)
+	while (i < argc - 1)
 	{
-		if (atoi(argv[i] > 0))
+		if (atoi(argv[i]) > 0)
 			num[i - 1] = atoi(argv[i]);
 		else
 			return (0);
@@ -40,19 +40,31 @@ int	init_config(int argc, char **argv, t_config *config)
 	return (1);
 }
 
-int	run_config(config_t config)
+void	*full_routine(void* conf)
 {
+	t_config	*config;
+
+	config = (t_config*)conf;
+	printf("Check: %d\n", config -> n_coders);
+	return (NULL);
+}
+
+int	run_config(t_config config)
+{
+	int	i;
+
+	i = 0;
 	pthread_t th[config.n_coders];
 	while (i < config.n_coders)
 	{
-		if (!pthread_create(th[i], NULL, &full_routine, config))
-			return (0)
+		if (pthread_create(&th[i], NULL, full_routine, (void *)&config))
+			return (0);
 		i++;
 	}
 	i = 0;
 	while (i < config.n_coders)
 	{
-		if (!pthread.join(th[i], NULL))
+		if (pthread_join(th[i], NULL))
 			return (0);
 		i++;
 	}
@@ -65,19 +77,19 @@ int	main(int argc, char **argv)
 
 	if (argc != 9)
 	{
-		fprintf(2, "Incorrect number of arguments\n");
+		fprintf(stderr, "Incorrect number of arguments\n");
 		return (1);
 	}
 	else
 	{
 		if (!init_config(argc, argv, &config))
 		{
-			fprintf(2, "Incorrect type of arguments\n");
+			fprintf(stderr, "Incorrect type of arguments\n");
 			return (1);
 		}
 		if (!run_config(config))
 		{
-			fprintf(2, "Error in simulation\n");
+			fprintf(stderr, "Error in simulation\n");
 			return (1);
 		}
 	}

@@ -6,13 +6,18 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 17:46:33 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/04/09 11:38:24 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/04/13 11:23:57 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <pthread.h>
-#include <unistd.h>
-#include <stdio.h>
+#ifndef CODEXION_H
+# define CODEXION_H
+# include <pthread.h>
+# include <unistd.h>
+# include <stdio.h>
+# include <stdlib.h>
+# include <string.h>
+#endif
 
 typedef struct s_config
 {
@@ -28,4 +33,4 @@ typedef struct s_config
 
 int		init_config(int argc, char **argv, t_config *config);
 int		run_config(t_config config);
-void	*full_routine(t_config config);
+void	*full_routine(void *conf);
