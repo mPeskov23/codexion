@@ -6,7 +6,7 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 17:46:33 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/04/13 12:04:55 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/04/13 12:16:05 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,4 +34,5 @@ typedef struct s_config
 int		init_config(int argc, char **argv, t_config *config);
 int		run_config(t_config config);
 void	*full_routine(void *conf);
+long	get_time_in_ms(struct timeval tv);
 #endif

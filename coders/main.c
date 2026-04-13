@@ -6,7 +6,7 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 17:49:29 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/04/13 12:08:19 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/04/13 12:18:32 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,12 +44,10 @@ void	*full_routine(void *conf)
 {
 	t_config	*config;
 	struct		timeval tv;
-	time_t		curtime;
 
 	config = (t_config *)conf;
 	gettimeofday(&tv, NULL);
-	curtime = tv.tv_sec;
-	printf("Check: %ld\n", curtime);
+	printf("Check: %ld\n", get_time_in_ms(tv));
 	return (NULL);
 }
 
@@ -73,6 +71,7 @@ int	run_config(t_config config)
 			return (0);
 		i++;
 	}
+	free(th);
 	return (1);
 }
 
