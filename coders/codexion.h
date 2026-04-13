@@ -6,7 +6,7 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 17:46:33 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/04/13 11:47:13 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/04/13 12:04:55 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 # include <stdio.h>
 # include <stdlib.h>
 # include <string.h>
+# include <sys/time.h>
 
 typedef struct s_config
 {

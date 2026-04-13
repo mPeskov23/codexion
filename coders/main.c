@@ -6,7 +6,7 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 17:49:29 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/04/13 11:52:54 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/04/13 12:08:19 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,9 +43,13 @@ int	init_config(int argc, char **argv, t_config *config)
 void	*full_routine(void *conf)
 {
 	t_config	*config;
+	struct		timeval tv;
+	time_t		curtime;
 
 	config = (t_config *)conf;
-	printf("Check: %d\n", config -> n_coders);
+	gettimeofday(&tv, NULL);
+	curtime = tv.tv_sec;
+	printf("Check: %ld\n", curtime);
 	return (NULL);
 }
 
