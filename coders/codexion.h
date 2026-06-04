@@ -6,7 +6,7 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 17:46:33 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/06/04 15:21:18 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/06/04 17:29:04 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,9 +59,10 @@ typedef struct	s_table
 	int				sim_running;
 }				t_table;
 
-int		init_config(int argc, char **argv, t_config *config);
-int		run_config(t_config config);
-void	*full_routine(void *conf);
-long	get_time_in_ms(struct timeval tv);
-void	acquire_dongles(struct s_coder *coder);
+int			init_config(int argc, char **argv, t_config *config);
+int			run_config(t_config config);
+void		*full_routine(void *conf);
+long long	get_current_time_ms(void);
+void		acquire_dongles(struct s_coder *coder);
+void	smart_sleep(long long time_in_ms, t_table *table);
 #endif

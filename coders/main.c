@@ -6,7 +6,7 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 17:49:29 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/06/04 15:34:45 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/06/04 17:28:01 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ void	print_state(t_coder *coder, char *msg)
 	{
 		printf("%lld %d %s\n",
 			get_current_time_ms() - table->start_time,
-			coder->id, msg); [cite: 144, 150]
+			coder->id, msg);
 	}
 	pthread_mutex_unlock(&table->print_mutex);
 }
@@ -63,7 +63,7 @@ void	*full_routine(void *arg)
 		usleep(1000);
 	while (table -> sim_running)
 	{
-		acquire_dongles(coder)
+		acquire_dongles(coder);
 		if (!table -> sim_running)
 			break;
 		print_state(coder, "is compiling");
@@ -92,7 +92,7 @@ void	monitor_simulation(t_table *table)
 			if (get_current_time_ms() - table->coders[i].last_compile > table->config.burnout_time)
 			{
 				table->sim_running = 0;
-				print_state(&table->coders[i], "burned out"); [cite: 149]
+				print_state(&table->coders[i], "burned out");
 				return ;
 			}
 			if (table->coders[i].compiles < table->config.compiles_required)
