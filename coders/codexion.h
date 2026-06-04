@@ -6,7 +6,7 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 17:46:33 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/04/13 12:16:05 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/06/04 15:19:34 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,8 +31,37 @@ typedef struct s_config
 	char	*scheduler;
 }			t_config;
 
+typedef struct s_dongle
+{
+	pthread_mutex_t	mutex;
+	int				is_held;
+	long long		available_in;
+}			t_dongle;
+
+typedef struct	s_coder
+{
+	int	id;
+	pthread_t		thread;
+	long long		last_compile;
+	int				compiles;
+	int				left_dongle_id;
+	int				right_dongle_id;
+	struct s_table	*table;
+}				t_coder;
+
+typedef struct	s_table
+{
+	t_config		config;
+	t_dongle		*dongles;
+	t_coder			*coders;
+	pthread_mutex_t	print_mutex;
+	long long		start_time;
+	int				sim_running;
+}				t_table;
+
 int		init_config(int argc, char **argv, t_config *config);
 int		run_config(t_config config);
 void	*full_routine(void *conf);
 long	get_time_in_ms(struct timeval tv);
+void	acquire_dongles(struct s_coder *coder);
 #endif

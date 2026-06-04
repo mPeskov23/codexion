@@ -6,7 +6,7 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 17:49:29 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/04/13 12:18:32 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/06/04 15:20:08 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ int	init_config(int argc, char **argv, t_config *config)
 	int		i;
 
 	i = 1;
-	while (i < argc - 1)
+	while (i < argc)
 	{
 		if (atoi(argv[i]) > 0)
 			num[i - 1] = atoi(argv[i]);
@@ -40,14 +40,22 @@ int	init_config(int argc, char **argv, t_config *config)
 	return (1);
 }
 
-void	*full_routine(void *conf)
+void	*full_routine(void *arg)
 {
-	t_config	*config;
-	struct		timeval tv;
+	t_coder	*coder = (t_coder *)arg;
 
-	config = (t_config *)conf;
-	gettimeofday(&tv, NULL);
-	printf("Check: %ld\n", get_time_in_ms(tv));
+	while (coder -> table.sim_running)
+	{
+		acquire_dongles(coder);
+		print_state(coder, "is compiling");
+		coder->last_compile_start = get_current_time_ms();
+		smart_sleep(coder->table->config.compile_time);
+		release_dongles(coder);
+		print_state(coder, "is debugging");
+		smart_sleep(coder->table->config.debug_time);
+		print_state(coder, "is refactoring");
+		smart_sleep(coder->table->config.refactor_time);
+	}
 	return (NULL);
 }
 
