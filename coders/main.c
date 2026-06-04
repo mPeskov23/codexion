@@ -6,7 +6,7 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/07 17:49:29 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/06/04 15:20:08 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/06/04 15:34:45 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,46 +40,98 @@ int	init_config(int argc, char **argv, t_config *config)
 	return (1);
 }
 
+void	print_state(t_coder *coder, char *msg)
+{
+	t_table	*table = coder->table;
+
+	pthread_mutex_lock(&table->print_mutex);
+	if (table->sim_running || !strcmp(msg, "burned out"))
+	{
+		printf("%lld %d %s\n",
+			get_current_time_ms() - table->start_time,
+			coder->id, msg); [cite: 144, 150]
+	}
+	pthread_mutex_unlock(&table->print_mutex);
+}
+
 void	*full_routine(void *arg)
 {
 	t_coder	*coder = (t_coder *)arg;
+	t_table	*table = coder -> table;
 
-	while (coder -> table.sim_running)
+	if (coder -> id % 2 == 0)
+		usleep(1000);
+	while (table -> sim_running)
 	{
-		acquire_dongles(coder);
+		acquire_dongles(coder)
+		if (!table -> sim_running)
+			break;
 		print_state(coder, "is compiling");
-		coder->last_compile_start = get_current_time_ms();
-		smart_sleep(coder->table->config.compile_time);
+		coder->last_compile = get_current_time_ms();
+		smart_sleep(table->config.compile_time, table);
 		release_dongles(coder);
 		print_state(coder, "is debugging");
-		smart_sleep(coder->table->config.debug_time);
+		smart_sleep(table->config.debug_time);
 		print_state(coder, "is refactoring");
-		smart_sleep(coder->table->config.refactor_time);
+		smart_sleep(table->config.refactor_time);
 	}
 	return (NULL);
 }
 
+void	monitor_simulation(t_table *table)
+{
+	int	i;
+	int	all_finished;
+
+	while (table->sim_running)
+	{
+		all_finished = 1;
+		i = 0;
+		while (i < table->config.n_coders)
+		{
+			if (get_current_time_ms() - table->coders[i].last_compile > table->config.burnout_time)
+			{
+				table->sim_running = 0;
+				print_state(&table->coders[i], "burned out"); [cite: 149]
+				return ;
+			}
+			if (table->coders[i].compiles < table->config.compiles_required)
+				all_finished = 0;
+			i++;
+		}
+		if (table->config.compiles_required > 0 && all_finished)
+		{
+			table->sim_running = 0;
+			return ;
+		}
+		usleep(500);
+	}
+}
+
 int	run_config(t_config config)
 {
-	int			i;
-	pthread_t	*th;
-
-	th = (pthread_t *)malloc(sizeof(pthread_t) * config.n_coders);
+	t_table	table;
+	int		i;
+	if (!init_table(&table, config))
+		return (0);
 	i = 0;
 	while (i < config.n_coders)
 	{
-		if (pthread_create(&th[i], NULL, full_routine, (void *)&config))
+		if (pthread_create(&table.coders[i].thread, NULL, full_routine, &table.coders[i]))
 			return (0);
 		i++;
 	}
+	monitor_simulation(&table);
 	i = 0;
 	while (i < config.n_coders)
 	{
-		if (pthread_join(th[i], NULL))
-			return (0);
+		pthread_join(table.coders[i].thread, NULL);
+		pthread_mutex_destroy(&table.dongles[i].mutex);
 		i++;
 	}
-	free(th);
+	pthread_mutex_destroy(&table.print_mutex);
+	free(table.dongles);
+	free(table.coders);
 	return (1);
 }
 
