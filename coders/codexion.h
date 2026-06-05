@@ -6,7 +6,7 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/05 13:44:43 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/06/05 13:56:29 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/06/05 14:27:12 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,9 +47,38 @@ typedf struct	s_heap
 	pthread_cond_t	cond;
 }					t_heap;
 
+typedef struct	s_queue
+{
+	t_coder			*coder;
+	struct s_queue	*next;
+}					t_queue;
+
+typedef struct	s_queue_manager
+{
+	t_queue			*first;
+	t_queue			*second;
+	pthread_mutex_t	lock;
+	pthread_cond_t	cond;
+}					t_queue_manager;
+
 typedef struct s_data
 {
-	t_coder		*coder;
-	t_dongle	*dongle;
-	t_heap		heap_control;
-}
+	t_coder			*coder;
+	t_dongle		*dongle;
+	t_heap			heap_control;
+	t_queue_manager	queue_control;
+	long long		burnout_max;
+	long long		time_comp;
+	long long		time_debug;
+	long long		time_refac;
+	long long		dongle_cooldown;
+	long long		start_time;
+	char			*scheduler;
+	int				compile_required;
+	int				nbr_coders;
+	int				nbr_dongles;
+	int				sim_active;
+	pthread_t		monitoring_id;
+	pthread_mutex_t	mutex_print;
+	pthread_mutex_t	mutex_sim;
+}					t_data;
