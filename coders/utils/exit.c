@@ -6,9 +6,11 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/05 14:32:33 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/06/05 14:44:49 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/06/06 21:18:21 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include "codexion.h"
 
 int	print_error(char *str, char *details, t_data *data)
 {

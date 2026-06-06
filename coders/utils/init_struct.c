@@ -6,9 +6,16 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/06 17:27:43 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/06/06 17:42:29 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/06/06 21:17:37 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include "codexion.h"
+
+static void	create_coders_and_dongle(t_data *data);
+static void	fill_dongle_id(char *id_str, int index);
+static void	init_coders(t_data *data, t_coder *coder, int count);
+static void	init_basic_data_coders(t_data *data, t_coder *coder, int count);
 
 int	init_struct(t_data *data)
 {
@@ -93,7 +100,7 @@ static void init_coders(t_data *data, t_coder *coder, int count)
 static void	init_basic_data_coders(t_data *data, t_coder *coder, int count)
 {
 	coder->id  = count + 1;
-	coder->time_burnount = get_time_ms();
+	coder->time_burnout = get_time_ms();
 	coder->code_compiled = 0;
 	coder->have_finished = 0;
 	coder->data = data;

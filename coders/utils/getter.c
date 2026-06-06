@@ -6,7 +6,7 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/06 20:39:11 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/06/06 20:43:24 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/06/06 21:18:54 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,9 +17,9 @@ int	get_simulation(t_data *data)
 	int	status;
 
 	status = 0;
-	pthread_mutex_lock(&data->mutex_simu);
+	pthread_mutex_lock(&data->mutex_sim);
 	status = data->simulation_active;
-	pthread_mutex_unlock(&data->mutex_simu);
+	pthread_mutex_unlock(&data->mutex_sim);
 	return (status);
 }
 
