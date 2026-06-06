@@ -6,7 +6,7 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/05 13:43:27 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/06/06 18:42:04 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/06/06 18:49:08 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,4 +23,8 @@ int	main(int argc, char **argv)
 		return (1);
 	init_mutex(&data);
 	init_thread(&data);
+	join_thread(&data);
+	destroy_mutex(&data);
+	free_memory(&data);
+	return (0);
 }
