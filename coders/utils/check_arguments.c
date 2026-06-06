@@ -6,7 +6,7 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/06 16:34:45 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/06/06 16:49:34 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/06/06 17:04:25 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,4 +45,13 @@ static int	parse_data(t_data *data, int *arg)
 	data->dongle = malloc(sizeof(t_dongle) * arg[0]);
 	if (data->dongle == NULL)
 		return (print_error(STR_ERROR_MALLOC, NULL, data));
-	data->nbr_coders = arg[0]
+	data->nbr_coders = arg[0];
+	data->nbr_dongle = arg[0];
+	data->burnout_max = arg[1];
+	data->time_comp = arg[2];
+	data-> time_debug = arg[3];
+	data->time_refac = arg[4];
+	data->compile_required = arg[5];
+	data->dongle_cooldown = arg[6];
+	return (0);
+}

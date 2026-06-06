@@ -6,7 +6,7 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/05 13:44:43 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/06/06 16:17:12 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/06/06 17:26:17 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,14 @@
 # define CODEXION_H
 # include <stdio.h>
 # include <pthread.h>
+# include <stdlib.h>
+# include <string.h>
+# include <sys/time.h>
+# include <unistd.h>
+# define STR_ERR_MALLOC	"Could not allocate memory\n"
+# define STR_ERR_INV_ARG "Invalid argument"
+# define FIFO	"fifo"
+# define EDF	"edf"
 # define MAX_CODERS 300
 
 typedef struct s_dongle
@@ -85,5 +93,7 @@ typedef struct s_data
 char	*print_usage(void);
 int		print_error(char *str, char *details, t_data data);
 void	free_memory(t_data *data);
+int		check_arg(t_data *data, char **arg);
+void	init_mutex(t_data *data);
 
 #endif
