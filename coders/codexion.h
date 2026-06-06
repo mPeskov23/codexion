@@ -6,7 +6,7 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/05 13:44:43 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/06/05 14:27:12 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/06/06 16:17:12 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 # include <stdio.h>
 # include <pthread.h>
 # define MAX_CODERS 300
-#endif
 
 typedef struct s_dongle
 {
@@ -82,3 +81,9 @@ typedef struct s_data
 	pthread_mutex_t	mutex_print;
 	pthread_mutex_t	mutex_sim;
 }					t_data;
+
+char	*print_usage(void);
+int		print_error(char *str, char *details, t_data data);
+void	free_memory(t_data *data);
+
+#endif
