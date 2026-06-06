@@ -1,0 +1,43 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   create_mutex.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/06/06 18:35:32 by mpeskov           #+#    #+#             */
+/*   Updated: 2026/06/06 18:41:17 by mpeskov          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "codexion.h"
+
+void	init_mutex(t_data *data)
+{
+	pthread_mutex_init(&data->mutex_print, NULL);
+	pthread_mutex_init(&data->mutex_sim, NULL);
+	pthread_mutex_init(&data->queue_control.lock, NULL);
+	pthread_mutex_init(&data->heap_control.lock, NULL);
+	init_dongles_mutex(data);
+	init_mutex_cond(data);
+}
+
+static void init_mutex_cond(t_data *data)
+{
+	pthread_cond_init(&data->queue_control.cond, NULL);
+	pthread_cond_init(&data->heap_control.cond, NULL);
+}
+
+static void init_dongles_mutex(t_data *data)
+{
+	int	index;
+
+	index = 0;
+	while (index != data->nbr_coders)
+	{
+		pthread_mutex_init(&data->dongle[index].lock, NULL);
+		pthread_mutex_init(&data->coder[index].mutex_burnout, NULL);
+		pthread_mutex_init(&data->coder[index].mutex_finish, NULL);
+		index++;
+	}
+}

@@ -6,7 +6,7 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/05 13:44:43 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/06/06 17:26:17 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/06/06 18:42:41 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,5 +95,6 @@ int		print_error(char *str, char *details, t_data data);
 void	free_memory(t_data *data);
 int		check_arg(t_data *data, char **arg);
 void	init_mutex(t_data *data);
+void	init_thread(t_data *data);
 
 #endif
