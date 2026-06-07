@@ -6,11 +6,14 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/06 18:35:32 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/06/06 18:41:17 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/06/07 14:38:04 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
+
+static void	init_mutex_cond(t_data *data);
+static void	init_dongles_mutex(t_data *data);
 
 void	init_mutex(t_data *data)
 {

@@ -6,11 +6,13 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/06 20:14:15 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/06/06 20:18:57 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/06/07 14:38:58 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
+
+static void	destroy_mutex_cond(t_data *data);
 
 void	destroy_mutex(t_data *data)
 {
@@ -25,7 +27,7 @@ void	destroy_mutex(t_data *data)
 		index++;
 	}
 	pthread_mutex_destroy(&data->mutex_print);
-	pthread_mutex_destroy(&data->mutex_simu);
+	pthread_mutex_destroy(&data->mutex_sim);
 	pthread_mutex_destroy(&data->queue_control.lock);
 	pthread_mutex_destroy(&data->heap_control.lock);
 	destroy_mutex_cond(data);

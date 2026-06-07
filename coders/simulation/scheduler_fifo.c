@@ -6,11 +6,13 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/06 19:59:25 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/06/06 20:07:07 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/06/07 16:02:07 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
+
+static void fifo_add_queue(t_data *data, t_coder *coder);
 
 int	scheduler_fifo(t_data *data, t_coder *coder, char *action)
 {

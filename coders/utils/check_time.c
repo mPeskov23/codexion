@@ -6,13 +6,13 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/06 20:36:21 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/06/06 20:38:21 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/06/07 16:06:18 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-long long	get_timme_ms(void)
+long long	get_time_ms(void)
 {
 	struct timeval	tv;
 

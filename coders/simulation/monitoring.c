@@ -6,11 +6,14 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/06 19:37:24 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/06/06 19:47:30 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/06/07 15:59:36 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
+
+static int	check_burns_out(t_data *data, int *finish);
+static void stop_simulation(t_data *data);
 
 void	*monitoring_simulation(void *arg)
 {
@@ -59,9 +62,9 @@ static int	check_burns_out(t_data *data, int *finish)
 
 static void stop_simulation(t_data *data)
 {
-	pthread_mutex_lock(&data->mutex_simu);
+	pthread_mutex_lock(&data->mutex_sim);
 	data->simulation_active = 0;
-	pthread_mutex_unlock(&data->mutex_simu);
+	pthread_mutex_unlock(&data->mutex_sim);
 	pthread_mutex_lock(&data->queue_control.lock);
 	pthread_cond_broadcast(&data->queue_control.cond);
 	pthread_mutex_unlock(&data->queue_control.lock);

@@ -6,7 +6,7 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/06 20:08:34 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/06/06 20:12:48 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/06/07 14:39:23 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ int	remove_from_queue(t_queue_manager *manager)
 {
 	t_queue	*temp;
 
-	if (manager->firstt == NULL)
+	if (manager->first == NULL)
 		return (1);
 	temp = manager->first;
 	manager->first = temp->next;

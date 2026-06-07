@@ -6,15 +6,17 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/06 18:50:06 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/06/06 19:19:16 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/06/07 16:01:27 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
+static int	*do_action(t_coder *coder, char *action);
+
 void	*coder_thread(void *arg)
 {
-	t_coder	coder;
+	t_coder	*coder;
 
 	coder = (t_coder *)arg;
 	while(get_simulation(coder->data) == 1 && coder->have_finished == 0)
@@ -43,9 +45,9 @@ int	take_dongle(t_coder *coder)
 		}
 		if (try_take_dongle(coder->right_dongle, coder->data) == 0)
 		{
-			print_logs(coder->id, coder->left_dongle.id, ACT_TAKE,
+			print_logs(coder->id, coder->left_dongle->id, ACT_TAKE,
 				coder->data);
-			print_logs(coder->id, coder->right_dongle.id, ACT_TAKE,
+			print_logs(coder->id, coder->right_dongle->id, ACT_TAKE,
 				coder->data);
 			return (0);
 		}

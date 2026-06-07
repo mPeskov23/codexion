@@ -6,11 +6,13 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/06 19:50:06 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/06/06 19:58:03 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/06/07 16:02:39 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
+
+static int	is_priority(t_data *data, t_coder *coder);
 
 void	scheduler_edf_add(t_data *data, t_coder *coder)
 {
