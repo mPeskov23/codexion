@@ -6,7 +6,7 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/06 19:37:24 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/06/08 11:51:36 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/06/08 14:19:52 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ static int	check_burns_out(t_data *data, int *finish)
 			> data->burnout_max)
 		{
 			stop_simulation(data);
-			print_logs(data->coder[index].id, 0, ACT_BURNS, data);
+			print_logs(data->coder[index].id, ACT_BURNS, data);
 			return (1);
 		}
 		index++;

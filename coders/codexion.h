@@ -6,7 +6,7 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/05 13:44:43 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/06/07 16:11:20 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/06/08 14:18:09 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,12 +20,12 @@
 # include <unistd.h>
 # define STR_ERR_MALLOC "Could not allocate memory\n"
 # define STR_ERR_INV_ARG "Invalid argument"
-# define LOG_TAKE_DONGLE "[%lld] Coder %d has taken a dongle %s\n"
-# define LOG_COMPILING "[%lld] Coder %d is compiling (%d)\n"
-# define LOG_DEBUGGING "[%lld] Coder %d is debugging\n"
-# define LOG_REFACTOR "[%lld] Coder %d is refactoring\n"
-# define LOG_BURNS_OUT "[%lld] Coder %d burned out\n"
-# define LOG_SUCCESS "All coders have compiled. They can rest... for now"
+# define LOG_TAKE_DONGLE "%lld %d has taken a dongle\n"
+# define LOG_COMPILING "%lld %d is compiling\n"
+# define LOG_DEBUGGING "%lld %d is debugging\n"
+# define LOG_REFACTOR "[%lld] %d is refactoring\n"
+# define LOG_BURNS_OUT "[%lld] %d burned out\n"
+# define LOG_SUCCESS "All coders have compiled."
 # define ACT_TAKE "takedongle"
 # define ACT_COMP "compile"
 # define ACT_DEBUG "debug"
@@ -134,8 +134,7 @@ long long	get_burnout(t_coder *coder);
 void		set_burnout(t_coder *coder);
 int			get_have_finished(t_coder *coder);
 void		set_finished(t_coder *coder);
-void		print_logs(int index, char *dongle_id, char *action,
-				t_data *data);
+void		print_logs(int index, char *action, t_data *data);
 long long	get_time_ms(void);
 long long	get_sim_time(t_data *data);
 int			is_fifo(t_data *data);

@@ -6,13 +6,13 @@
 #    By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/06/06 21:05:29 by mpeskov           #+#    #+#              #
-#    Updated: 2026/06/07 16:07:36 by mpeskov          ###   ########.fr        #
+#    Updated: 2026/06/08 14:17:35 by mpeskov          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME 		=		codexion
 CC	 		=		cc
-CFLAGS 		=		-g -Wall -Werror -Wextra -pthread
+CFLAGS 		=		-Wall -Werror -Wextra -pthread
 INCLUDE		=		-I coders
 SRCS_DIR	=		coders
 OBJ_DIR		=		obj
