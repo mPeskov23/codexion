@@ -6,7 +6,7 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/06 20:08:34 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/06/07 14:39:23 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/06/07 16:37:14 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,11 +15,12 @@
 int	add_to_queue(t_queue_manager *manager, t_coder *coder_to_add)
 {
 	t_queue	*node;
+
 	node = malloc(sizeof(t_queue));
 	if (node == NULL)
 		return (1);
 	node->coder = coder_to_add;
-	node->next = NULL;;
+	node->next = NULL;
 	if (manager->first == NULL)
 	{
 		manager->first = node;

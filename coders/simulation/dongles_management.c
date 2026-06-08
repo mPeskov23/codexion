@@ -6,7 +6,7 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/06 19:20:11 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/06/06 19:28:55 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/06/08 11:50:59 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 void	release_dongles(t_coder *coder, t_data *data)
 {
-	long long curr_time;
+	long long	curr_time;
 
 	curr_time = get_sim_time(data);
 	coder->left_dongle->cooldown = curr_time + data->dongle_cooldown;

@@ -6,7 +6,7 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/06 16:34:45 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/06/06 21:13:55 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/06/07 16:12:11 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ static int	parse_data(t_data *data, int *arg)
 	data->nbr_dongles = arg[0];
 	data->burnout_max = arg[1];
 	data->time_comp = arg[2];
-	data-> time_debug = arg[3];
+	data->time_debug = arg[3];
 	data->time_refac = arg[4];
 	data->compile_required = arg[5];
 	data->dongle_cooldown = arg[6];

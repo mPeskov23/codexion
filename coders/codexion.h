@@ -6,7 +6,7 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/05 13:44:43 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/06/06 21:10:20 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/06/07 16:11:20 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,7 @@ typedef struct s_coder
 	pthread_mutex_t	mutex_finish;
 }					t_coder;
 
-typedef struct	s_heap
+typedef struct s_heap
 {
 	t_coder			*tree[MAX_CODERS];
 	int				size;
@@ -74,13 +74,13 @@ typedef struct	s_heap
 	pthread_cond_t	cond;
 }					t_heap;
 
-typedef struct	s_queue
+typedef struct s_queue
 {
 	t_coder			*coder;
 	struct s_queue	*next;
 }					t_queue;
 
-typedef struct	s_queue_manager
+typedef struct s_queue_manager
 {
 	t_queue			*first;
 	t_queue			*last;

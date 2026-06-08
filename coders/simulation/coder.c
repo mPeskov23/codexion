@@ -6,7 +6,7 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/06 18:50:06 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/06/07 16:01:27 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/06/08 11:53:08 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ void	*coder_thread(void *arg)
 	t_coder	*coder;
 
 	coder = (t_coder *)arg;
-	while(get_simulation(coder->data) == 1 && coder->have_finished == 0)
+	while (get_simulation(coder->data) == 1 && coder->have_finished == 0)
 	{
 		if (is_fifo(coder->data))
 			scheduler_fifo(coder->data, coder, ADD_QUEUE);

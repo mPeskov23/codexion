@@ -6,7 +6,7 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/06 20:19:50 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/06/07 15:58:00 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/06/08 11:50:38 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 static void	heap_check_deadline(t_heap *manager, int t);
 static int	heap_compare(t_coder *curr_coder, t_coder *coder);
 static void	heap_swap(t_coder **tree, int i, int j);
-
 
 void	heap_push(t_heap *manager, t_coder *coder)
 {
@@ -65,13 +64,13 @@ static void	heap_check_deadline(t_heap *manager, int i)
 	int	right;
 	int	smallest;
 
-	while((i * 2) + 1 < manager->size)
+	while ((i * 2) + 1 < manager->size)
 	{
 		left = (i * 2) + 1;
 		right = (i * 2) + 2;
 		smallest = left;
 		if (right < manager->size && heap_compare(manager->tree[right],
-			manager->tree[left]))
+				manager->tree[left]))
 		{
 			smallest = right;
 		}
@@ -92,7 +91,7 @@ static int	heap_compare(t_coder *curr_coder, t_coder *coder)
 
 static void	heap_swap(t_coder **tree, int i, int j)
 {
-	t_coder *temp;
+	t_coder	*temp;
 
 	temp = tree[i];
 	tree[i] = tree[j];

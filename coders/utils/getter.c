@@ -6,7 +6,7 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/06 20:39:11 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/06/06 21:18:54 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/06/07 16:34:40 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ long long	get_burnout(t_coder *coder)
 
 int	get_have_finished(t_coder *coder)
 {
-	int finished;
+	int	finished;
 
 	finished = 0;
 	pthread_mutex_lock(&coder->mutex_finish);

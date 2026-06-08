@@ -6,7 +6,7 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/05 14:32:33 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/06/06 21:18:21 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/06/07 16:34:18 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ void	free_memory(t_data *data)
 
 char	*print_usage(void)
 {
-	return("Invalid arguments. Use:\n./codexion <number_of_coders> "
+	return ("Invalid arguments. Use:\n./codexion <number_of_coders> "
 		"<time_to_burnout> <time_to_compile> <time_to_debug> <time_to_refactor>"
 		" <number_of_compiles_required> <dongle_cooldown> <scheduler>");
 }
