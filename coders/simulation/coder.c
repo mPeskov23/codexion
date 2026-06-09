@@ -6,7 +6,7 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/06 18:50:06 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/06/08 11:53:08 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/06/09 14:06:53 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,10 +45,8 @@ int	take_dongle(t_coder *coder)
 		}
 		if (try_take_dongle(coder->right_dongle, coder->data) == 0)
 		{
-			print_logs(coder->id, coder->left_dongle->id, ACT_TAKE,
-				coder->data);
-			print_logs(coder->id, coder->right_dongle->id, ACT_TAKE,
-				coder->data);
+			print_logs(coder->id, ACT_TAKE, coder->data);
+			print_logs(coder->id, ACT_TAKE, coder->data);
 			return (0);
 		}
 		else
@@ -67,7 +65,7 @@ static int	*do_action(t_coder *coder, char *action)
 	else if (strcmp(action, ACT_COMP) == 0)
 	{
 		set_burnout(coder);
-		print_logs(coder->id, 0, ACT_COMP, coder->data);
+		print_logs(coder->id, ACT_COMP, coder->data);
 		usleep(coder->data->time_comp * 1000);
 		coder->code_compiled += 1;
 		if (coder->code_compiled >= coder->data->compile_required)
@@ -76,7 +74,12 @@ static int	*do_action(t_coder *coder, char *action)
 	}
 	else if (strcmp(action, ACT_DEBUG) == 0)
 	{
-		print_logs(coder->id, 0, ACT_DEBUG, coder->data);
+		print_logs(coder->id, ACT_DEBUG, coder->data);
+		usleep(coder->data->time_debug * 1000);
+	}
+	else if (strcmp(action, ACT_REFAC) == 0)
+	{
+		print_logs(coder->id, ACT_REFAC, coder->data);
 		usleep(coder->data->time_refac * 1000);
 	}
 	return (0);

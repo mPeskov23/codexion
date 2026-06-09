@@ -6,7 +6,7 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/05 13:44:43 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/06/08 14:18:09 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/06/09 14:01:54 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,8 @@
 # define LOG_TAKE_DONGLE "%lld %d has taken a dongle\n"
 # define LOG_COMPILING "%lld %d is compiling\n"
 # define LOG_DEBUGGING "%lld %d is debugging\n"
-# define LOG_REFACTOR "[%lld] %d is refactoring\n"
-# define LOG_BURNS_OUT "[%lld] %d burned out\n"
+# define LOG_REFACTOR "%lld %d is refactoring\n"
+# define LOG_BURNS_OUT "%lld %d burned out\n"
 # define LOG_SUCCESS "All coders have compiled."
 # define ACT_TAKE "takedongle"
 # define ACT_COMP "compile"
