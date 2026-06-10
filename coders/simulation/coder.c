@@ -6,7 +6,7 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/06 18:50:06 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/06/09 14:06:53 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/06/10 18:01:13 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,8 +26,6 @@ void	*coder_thread(void *arg)
 		else
 			scheduler_edf_add(coder->data, coder);
 		do_action(coder, ACT_COMP);
-		if (is_fifo(coder->data))
-			scheduler_fifo(coder->data, coder, REMOVE_QUEUE);
 		do_action(coder, ACT_DEBUG);
 		do_action(coder, ACT_REFAC);
 	}

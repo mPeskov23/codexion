@@ -6,7 +6,7 @@
 /*   By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/06 19:59:25 by mpeskov           #+#    #+#             */
-/*   Updated: 2026/06/08 11:53:35 by mpeskov          ###   ########.fr       */
+/*   Updated: 2026/06/10 17:59:25 by mpeskov          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,11 +20,6 @@ int	scheduler_fifo(t_data *data, t_coder *coder, char *action)
 	if (strcmp(action, ADD_QUEUE) == 0)
 	{
 		fifo_add_queue(data, coder);
-	}
-	else if (strcmp(action, REMOVE_QUEUE) == 0)
-	{
-		remove_from_queue(&data->queue_control);
-		pthread_cond_broadcast(&data->queue_control.cond);
 	}
 	pthread_mutex_unlock(&data->queue_control.lock);
 	return (0);
@@ -47,5 +42,10 @@ static void	fifo_add_queue(t_data *data, t_coder *coder)
 		else
 			pthread_cond_wait(&data->queue_control.cond,
 				&data->queue_control.lock);
+	}
+	if (get_simulation(data) == 1)
+	{
+		remove_from_queue(&data->queue_control);
+		pthread_cond_broadcast(&data->queue_control.cond);
 	}
 }
