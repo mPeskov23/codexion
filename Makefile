@@ -6,7 +6,7 @@
 #    By: mpeskov <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/06/06 21:05:29 by mpeskov           #+#    #+#              #
-#    Updated: 2026/06/08 14:17:35 by mpeskov          ###   ########.fr        #
+#    Updated: 2026/06/10 17:24:13 by mpeskov          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -39,7 +39,6 @@ CFILES		=		main.c									\
 OBJS		=		$(addprefix $(OBJ_DIR)/, $(CFILES:.c=.o))
 
 .PHONY:				all clean fclean re
-.SILENT:
 
 all:			$(NAME)
 
