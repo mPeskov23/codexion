@@ -30,6 +30,14 @@ Run the program with the following mandatory arguments:
 
 ```
 
+### Examples:
+```bash
+./codexion 5 800 200 150 100 7 65 fifo
+```
+```bash
+./codexion 123 500 65 65 65 11 65 edf
+```
+
 * 
 **number_of_coders**: The number of coders (and total dongles available).
 
